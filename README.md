@@ -83,10 +83,56 @@ tests/         Data and transformation tests
 - [Alternative Fuels Data Center (AFDC)](https://afdc.energy.gov/data_download/new)
 - [CHARGED Research Dataset](https://github.com/IntelligentSystemsLab/CHARGED)
 
+### Dataset Coverage
+
+**AFDC — US Charging Infrastructure**
+- Seven historical snapshots.
+- Observation dates: January 20, 2020–January 20, 2026.
+- 402,126 total records across all snapshots.
+- Electric charging stations across the United States.
+
+**CHARGED — Los Angeles Charging Operations**
+- Ten CSV files.
+- Observation period: April 1–September 30, 2023.
+- 4,392 hourly observations per operational and weather time-series file.
+- 229 geographically clustered sites and 506 chargers.
+
+The datasets represent different geographic scopes and analytical granularities. They are maintained as separate analytical domains.
+
 ## Project Status
 
-Currently in development — Phase 0: Project Initialization & Environment Setup.
+<badge>Phase 1 Completed</badge>
+
+| Phase | Description | Status |
+|---|---|---|
+| 0 | Project Initialization & Environment Setup | Completed |
+| 1 | Data Acquisition & Source Assessment | Completed |
+| 2 | Exploratory Data Analysis | Upcoming |
+| 3 | Data Quality, Cleaning & ETL Preparation | Upcoming |
+| 4 | Database Engineering & SQL Analytics | Upcoming |
+| 5 | Statistical & Business Analysis | Upcoming |
+| 6 | Power BI Data Modelling & DAX | Upcoming |
+| 7 | Power BI Dashboard Development | Upcoming |
+| 8 | Business Insights & Recommendations | Upcoming |
+| 9 | Quality Assurance & Reproducibility | Upcoming |
+| 10 | Documentation & Portfolio Publication | Upcoming |
+
+For detailed source characteristics, validation results, known issues, and data limitations, see [Data Source Assessment](docs/data_source_assessment.md).
 
 ## Disclaimer
 
 Infrastructure inventory changes do not necessarily represent confirmed physical construction or closure. Charging activity metrics will be interpreted according to the available data granularity and definitions.
+
+## Data Sources and Attribution
+
+This project uses historical electric vehicle charging station data from the Alternative Fuels Data Center (AFDC), provided by the National Laboratory of the Rockies (NLR), operated by the Alliance for Energy Innovation, LLC, for the U.S. Department of Energy (DOE).
+
+Source: https://afdc.energy.gov/data_download/new
+
+The dataset is used for independent educational and analytical purposes, including data cleaning, exploratory data analysis, historical comparisons, and business intelligence reporting.
+
+## Independent Project Disclaimer
+
+This project is an independent analytical project and is not affiliated with, endorsed by, or officially associated with the U.S. Department of Energy, the National Laboratory of the Rockies, or the Alliance for Energy Innovation.
+
+The source data is provided "AS IS". Analytical findings are based on the available data and the methodology implemented in this project. Historical differences in station records should not necessarily be interpreted as confirmed physical infrastructure construction or closure.
