@@ -30,3 +30,6 @@ data/processed/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Notebook reference data
+notebooks/data/
