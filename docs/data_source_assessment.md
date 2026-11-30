@@ -1,8 +1,8 @@
 # Phase 1 — Data Acquisition & Source Assessment
 
-**Project:** EV Charging Infrastructure & Operational Intelligence  
-**Phase:** 1 — Data Acquisition & Source Assessment  
-**Status:** Completed  
+**Project:** EV Charging Infrastructure & Operational Intelligence
+**Phase:** 1 — Data Acquisition & Source Assessment
+**Status:** Completed
 **Geographic scope:** United States (AFDC) and Los Angeles, California (CHARGED)
 
 ---
