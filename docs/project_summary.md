@@ -250,21 +250,49 @@ The EDA and SQL documentation files listed in this structure are planned/previou
 
 ## 9. Project status and next phases
 
-The project roadmap is:
-
 | Phase | Description | Status |
 |---:|---|---|
 | 0 | Initialization and environment setup | Complete |
 | 1 | Data acquisition and source assessment | Complete |
 | 2 | Exploratory data analysis | Complete |
 | 3 | Data quality, cleaning, and ETL preparation | Complete |
-| 4 | Database engineering and SQL analytics | Documentation and final review in progress |
-| 5 | Statistical and business analysis | Not started |
-| 6 | Power BI data modelling and DAX | Not started |
-| 7 | Power BI dashboard development | Not started |
-| 8 | Business insights and recommendations | Not started |
-| 9 | QA and reproducibility | Not started |
-| 10 | Documentation and portfolio publication | Not started |
+| 4 | Database engineering and SQL analytics | Complete |
+| 5 | Statistical and business analysis | Complete; clean-kernel rerun of notebook 07 remains unconfirmed |
+| 6 | Power BI data modelling and DAX | Core modelling and DAX work complete; documentation and Git closure in progress |
+| 7 | Power BI dashboard development | Next |
+| 8 | Business insights and recommendations | Pending |
+| 9 | QA and reproducibility | Pending |
+| 10 | Documentation and portfolio publication | Pending |
+
+### Phase 6 — Power BI Data Modelling and DAX
+
+Completed:
+- Connected Power BI Desktop to PostgreSQL and imported all seven analytical views in Import mode.
+- Created `DimYear`, `DimSite`, and `DimDate`.
+- Established deliberate AFDC, CHARGED site-level, and CHARGED weather relationships.
+- Kept the multi-grain temporal-pattern view disconnected by design.
+- Developed AFDC, CHARGED site-performance, temporal, and weather DAX measures.
+- Reconciled key metrics against PostgreSQL and other analytical views.
+- Validated monthly weather-record counts for April–September 2023.
+- Corrected precipitation percentages to use 4,392 weather records as the denominator.
+- Organized weather measures in the `CHARGED - Weather Impact` display folder.
+
+Key validated CHARGED metrics: 7,164,856.795 kWh total energy; 1,031,101.565 hours total duration; 1,005,768 charging observations; 4,392 weather records; and 71 rain observations (1.6166% of weather records).
+
+The PBIX file's repository path and final save/push status must be confirmed before claiming that the report artifact has been published. Weather-variable units also remain to be confirmed from authoritative source documentation.
+
+### Phase 7 — Power BI Dashboard Development
+Design report pages around validated analytical questions; build KPI, trend, geographic, and site-comparison visuals; add appropriate slicers and interactions; validate report-level interpretation.
+
+### Phase 8 — Business Insights and Recommendations
+Translate validated findings into operationally relevant insights; distinguish evidence, interpretation, and recommendations; state limitations and additional data needed.
+
+### Phase 9 — QA and Reproducibility
+Rerun SQL and analytical checks; validate dashboard outputs against source queries; document execution steps and dependencies.
+
+### Phase 10 — Documentation and Portfolio Publication
+Finalize the README and project narrative; organize SQL, notebooks, documentation, and selected visual outputs; prepare a concise portfolio case study.
+
 
 ### Planned next work
 
