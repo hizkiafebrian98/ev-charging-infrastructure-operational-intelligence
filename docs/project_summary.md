@@ -221,34 +221,51 @@ Validation covered:
 
 All seven analytical views passed their relevant structural and metric validation checks. Known data-quality exceptions and interpretation limitations are recorded in `docs/sql/validation_results.md`.
 
-## 8. Repository documentation and SQL assets
 
-The project documentation is organized as follows:
+## 8. Repository Documentation and Analytical Assets
+
+The project repository contains documentation covering data sources, database architecture, data quality, analytical findings, statistical analysis, and Power BI development.
+
+### Documentation structure
 
 ```text
 docs/
-├── data_dictionary.md
+├── afdc_infrastructure_statistical_findings.md
+├── analytical_views.md
 ├── database_architecture.md
+├── data_cleaning_log.md
+├── data_dictionary.md
+├── data_source_assessment.md
+├── eda_findings.md
+├── project_progress.md
 ├── project_summary.md
-├── eda/
-│   ├── afdc_inventory_findings.md
-│   ├── charged_temporal_findings.md
-│   ├── charged_site_performance.md
-│   ├── charged_weather_findings.md
-│   └── charged_spatial_findings.md
-└── sql/
-    ├── analytical_views.md
-    └── validation_results.md
-
-sql/
-└── analytics/
-    ├── 01_create_afdc_views.sql
-    └── 02_create_charged_views.sql
+├── sql_analysis_findings.md
+├── power_bi/
+│   ├── data_model.md
+│   ├── dax_measure_catalog.md
+│   ├── model_validation.md
+│   ├── phase_summary.md
+│   └── dashboard_design_specification.md
+├── sql/
+│   └── validation_results.md
+└── statistical_analysis/
+    ├── business_interpretation.md
+    ├── data_dictionary_and_methodology.md
+    ├── README.md
+    ├── statistical_analysis.md
+    └── validation_and_reproducibility.md
 ```
 
-The EDA and SQL documentation files listed in this structure are planned/previously drafted project artifacts; confirm that each has been saved to the repository before treating the repository checklist as fully complete.
+### Power BI artifacts
 
-## 9. Project status and next phases
+| File | Description |
+|---|---|
+| `powerbi/AFDC_CHARGED_Analytics.pbix` | Phase 6 analytical model and DAX artifact |
+| `powerbi/AFDC_CHARGED_Dashboard.pbix` | Phase 7 interactive dashboard |
+
+The analytical/model PBIX is retained separately from the dashboard PBIX to preserve the distinction between semantic model development and report presentation.
+
+## 9. Project Status and Completed Phases
 
 | Phase | Description | Status |
 |---:|---|---|
@@ -258,9 +275,9 @@ The EDA and SQL documentation files listed in this structure are planned/previou
 | 3 | Data quality, cleaning, and ETL preparation | Complete |
 | 4 | Database engineering and SQL analytics | Complete |
 | 5 | Statistical and business analysis | Complete; clean-kernel rerun of notebook 07 remains unconfirmed |
-| 6 | Power BI data modelling and DAX | Core modelling and DAX work complete; documentation and Git closure in progress |
-| 7 | Power BI dashboard development | Next |
-| 8 | Business insights and recommendations | Pending |
+| 6 | Power BI data modelling and DAX | Complete |
+| 7 | Power BI dashboard development | Dashboard construction and report-level validation complete |
+| 8 | Business insights and recommendations | Next |
 | 9 | QA and reproducibility | Pending |
 | 10 | Documentation and portfolio publication | Pending |
 
@@ -271,65 +288,126 @@ Completed:
 - Created `DimYear`, `DimSite`, and `DimDate`.
 - Established deliberate AFDC, CHARGED site-level, and CHARGED weather relationships.
 - Kept the multi-grain temporal-pattern view disconnected by design.
-- Developed AFDC, CHARGED site-performance, temporal, and weather DAX measures.
+- Developed AFDC annual, state, and station-detail DAX measures.
+- Developed CHARGED site-performance, ranking, temporal, and weather DAX measures.
 - Reconciled key metrics against PostgreSQL and other analytical views.
-- Validated monthly weather-record counts for April–September 2023.
-- Corrected precipitation percentages to use 4,392 weather records as the denominator.
+- Validated monthly weather-record counts and precipitation calculations.
 - Organized weather measures in the `CHARGED - Weather Impact` display folder.
 
-Key validated CHARGED metrics: 7,164,856.795 kWh total energy; 1,031,101.565 hours total duration; 1,005,768 charging observations; 4,392 weather records; and 71 rain observations (1.6166% of weather records).
-
-The PBIX file's repository path and final save/push status must be confirmed before claiming that the report artifact has been published. Weather-variable units also remain to be confirmed from authoritative source documentation.
+The semantic model and DAX implementation are documented in `docs/power_bi/`.
 
 ### Phase 7 — Power BI Dashboard Development
-Design report pages around validated analytical questions; build KPI, trend, geographic, and site-comparison visuals; add appropriate slicers and interactions; validate report-level interpretation.
+
+Four interactive report pages were developed using the validated semantic model.
+
+**1. AFDC - National Trends**
+
+Presents:
+- Annual US charging-station growth from 2020–2026.
+- Year-over-year growth and net new station KPIs.
+- EVSE equipment growth by charging level.
+- Equipment composition trends.
+
+**2. AFDC - State Distribution**
+
+Presents:
+- National state-coded station inventory.
+- State-level station counts and inventory shares.
+- Geographic distribution using a US Shape Map.
+- Top 10 state rankings and state inventory details.
+
+**3. CHARGED - Network Performance**
+
+Presents:
+- Total network energy and charging duration.
+- Active and zero-activity site counts.
+- Top 10 and Bottom 10 site comparisons.
+- Site-level performance details.
+- Top 10 site energy concentration.
+
+**4. CHARGED Temporal & Weather Analysis**
+
+Presents:
+- Average daily network energy and active days.
+- Monthly network energy trends.
+- Average charging energy by weekday and local hour.
+- Precipitation versus non-precipitation comparisons.
+- Temperature and average charging energy associations.
+
+Additional implementation:
+- Added page navigation across all four report pages.
+- Configured year and date slicers according to the analytical requirements.
+- Validated visual interactions and key displayed metrics.
+- Reviewed each page for report-level consistency.
+
+The dashboard design, KPI definitions, visual configurations, interaction behavior, and validation results are documented in `docs/power_bi/dashboard_design_specification.md`.
+
+## 10. Current Limitations and Next Phases
+
+### Analytical limitations
+
+The project retains the following interpretation safeguards:
+
+- AFDC and CHARGED represent different datasets and populations.
+- Annual AFDC snapshots must not be summed across years as unique stations.
+- EVSE equipment counts and station counts are different metrics.
+- Category reporting counts may overlap by station.
+- Missing EVSE counts must not be interpreted as zero.
+- CHARGED hourly observations represent site-hour records, not individual charging transactions.
+- The 229 CHARGED sites are DBSCAN-generated virtual sites.
+- Energy per registered charger is not a direct utilization measure.
+- Weather associations are observational and do not establish causality.
+- Weather-variable units remain unconfirmed from authoritative source metadata.
+- Spatial proximity does not establish accessibility, unmet demand, or underserved status.
+- Temporal totals from hourly, weekly, and monthly grains must not be combined.
+
+### Phase 5 — Statistical and Business Analysis
+
+The statistical analysis and business interpretation work has been completed and documented.
+
+The clean-kernel rerun of notebook 07 remains unconfirmed and should be addressed during reproducibility QA.
 
 ### Phase 8 — Business Insights and Recommendations
-Translate validated findings into operationally relevant insights; distinguish evidence, interpretation, and recommendations; state limitations and additional data needed.
+
+Translate validated analytical findings into operationally relevant insights and recommendations.
+
+The next phase will:
+- Identify the most important findings across AFDC and CHARGED.
+- Explain their analytical and operational implications.
+- Distinguish observed evidence from interpretation.
+- Develop practical recommendations supported by the available data.
+- Identify additional data required to support stronger decisions.
+- Avoid causal claims or unsupported generalizations.
 
 ### Phase 9 — QA and Reproducibility
-Rerun SQL and analytical checks; validate dashboard outputs against source queries; document execution steps and dependencies.
+
+- Rerun SQL and analytical checks where required.
+- Validate dashboard outputs against source queries.
+- Confirm reproducibility of notebooks and statistical results.
+- Review the Power BI model and report behavior.
+- Document execution steps, dependencies, and known limitations.
 
 ### Phase 10 — Documentation and Portfolio Publication
-Finalize the README and project narrative; organize SQL, notebooks, documentation, and selected visual outputs; prepare a concise portfolio case study.
 
+- Finalize the project README and portfolio narrative.
+- Organize SQL, notebooks, documentation, and selected dashboard visuals.
+- Prepare a concise portfolio case study.
+- Review repository completeness and publication readiness.
+- Publish the completed project as a portfolio artifact.
 
-### Planned next work
+## 11. Current Conclusion
 
-**Phase 5 — Statistical and Business Analysis**
-- formulate analytical questions and hypotheses;
-- investigate site-level performance differences;
-- test temporal and weather associations with appropriate statistical methods;
-- assess spatial patterns within the limits of available data;
-- quantify uncertainty and avoid causal claims unsupported by the study design.
+The project has established a structured analytical foundation for two complementary EV charging datasets.
 
-**Phase 6 — Power BI Data Modelling and DAX**
-- define the reporting model and relationships;
-- establish date/time and geographic dimensions as appropriate;
-- create and validate DAX measures.
+The work includes:
+- Eight PostgreSQL source tables.
+- Seven reusable analytical views.
+- Data-quality assessment and cleaning documentation.
+- SQL-based infrastructure and operational analysis.
+- Statistical, temporal, weather, and spatial analysis.
+- A validated Power BI semantic model with dimensions, relationships, and DAX measures.
+- A four-page interactive Power BI dashboard.
 
-**Phase 7 — Power BI Dashboard Development**
-- design report pages around clear analytical questions;
-- build KPI, trend, geographic, and site-comparison views;
-- validate filters, interactions, and metric consistency.
+The project has progressed from raw data acquisition and database engineering to analytical reporting.
 
-**Phase 8 — Business Insights and Recommendations**
-- translate validated findings into operationally relevant insights;
-- distinguish evidence, interpretation, and recommendations;
-- state limitations and additional data needed for stronger decisions.
-
-**Phase 9 — QA and Reproducibility**
-- rerun SQL and analytical checks;
-- validate dashboard outputs against source queries;
-- document execution steps and dependencies.
-
-**Phase 10 — Documentation and Portfolio Publication**
-- finalize the README and project narrative;
-- publish SQL, documentation, and selected visual outputs;
-- prepare a concise portfolio case study.
-
-## 10. Current conclusion
-
-The project has established a structured PostgreSQL foundation for two complementary EV charging data sources. Eight source tables are loaded, seven analytical views are built, database relationships and indexes have been inspected, and key analytical outputs have been validated against source data and prior EDA results.
-
-The current work establishes a reproducible analytical foundation. It does not yet constitute completed statistical inference, Power BI reporting, or final business recommendations. Those activities remain in subsequent project phases.
+The next stage focuses on translating validated results into evidence-based business insights and recommendations, followed by broader reproducibility QA and final portfolio publication.

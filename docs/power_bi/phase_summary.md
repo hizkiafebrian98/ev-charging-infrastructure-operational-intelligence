@@ -42,8 +42,80 @@ AFDC:
 - Arithmetic mean wind direction is not a circular mean.
 - Missing EVSE counts must not be interpreted as zero.
 
-## Closure items
-The core model, dimensions, relationships, DAX measures, key reconciliations, date-filter checks, and weather-measure organization are complete. Confirm the PBIX save location/name and repository inclusion before claiming the Power BI artifact is published.
+
+## Phase 6 closure
+
+The semantic model, dimensions, relationships, DAX measures, key metric reconciliations, date-filter checks, and weather-measure organization are complete.
+
+The original analytical/model artifact is preserved at:
+`powerbi/AFDC_CHARGED_Analytics.pbix`
+
+## Phase 7 — Power BI Dashboard Development
+
+### Objective
+
+Develop an interactive four-page Power BI dashboard using the validated PostgreSQL analytical views and Phase 6 semantic model.
+
+### Completed
+
+- Created a separate dashboard PBIX artifact: `powerbi/AFDC_CHARGED_Dashboard.pbix`.
+- Developed four report pages:
+  1. AFDC - National Trends
+  2. AFDC - State Distribution
+  3. CHARGED - Network Performance
+  4. CHARGED Temporal & Weather Analysis
+- Implemented KPI cards, annual trends, equipment composition, geographic distribution, state rankings, site comparisons, temporal analysis, and weather association visuals.
+- Configured slicers and visual interactions according to the analytical grain of each data source.
+- Added Page navigator controls to all four pages.
+- Validated the displayed KPI values against previously reconciled analytical results.
+- Tested page navigation and cross-visual filtering.
+- Completed page-by-page dashboard review and validation.
+
+### Key dashboard outputs
+
+**AFDC**
+- 2026 station inventory: 84,538.
+- 2026 year-over-year growth: 4.78%.
+- 2026 net new stations: 3,854.
+- California inventory: 20,356 stations, approximately 24.08% of the state-coded inventory.
+- 2026 EVSE composition: Level 1 1.11%, Level 2 73.01%, DC Fast 25.88%.
+
+**CHARGED**
+- Total observed energy: 7,164,856.795 kWh.
+- Total observed duration: 1,031,101.565 hours.
+- Total sites: 229; active sites: 224; zero-activity sites: 5.
+- Top 10 sites account for 27.44% of total network energy.
+- Average daily network energy: 39,152.22 kWh.
+- Observation period: April–September 2023.
+
+### Documentation
+
+Dashboard design, page architecture, visuals, KPI definitions, interactions, analytical safeguards, and validation results are documented in:
+
+`docs/power_bi/dashboard_design_specification.md`
+
+### Phase 7 closure
+
+Dashboard construction, page navigation, visual interactions, and report-level validation are complete.
+
+The dashboard artifact and documentation must still be reviewed, staged, committed, and pushed before repository publication can be claimed.
+
+## Limitations and decisions
+
+- AFDC and CHARGED remain separate analytical domains.
+- Annual AFDC snapshots must not be summed across years as unique stations or equipment.
+- Category reporting counts may overlap by station.
+- Temporal totals across hourly, weekly, and monthly grains must not be combined.
+- The 229 CHARGED sites are DBSCAN-generated virtual sites.
+- Weather relationships are observational, not causal.
+- Weather units remain unconfirmed from authoritative source metadata.
+- Arithmetic mean wind direction is not a circular mean.
+- Missing EVSE counts must not be interpreted as zero.
+- Energy per registered charger is not a direct utilization measure.
+- Spatial proximity does not establish accessibility, unmet demand, or underserved status.
 
 ## Next
-Proceed to Power BI Dashboard Development: design report pages around validated analytical questions, build KPI/trend/geographic/site-comparison visuals, add appropriate slicers and interactions, and validate report interpretation.
+
+Proceed to **Phase 8 — Business Insights & Recommendations**.
+
+Translate validated analytical results into evidence-based findings and operational recommendations. Distinguish observed results, interpretation, recommendations, and limitations.
