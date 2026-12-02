@@ -7,7 +7,7 @@ This project builds an analytical foundation for examining electric vehicle (EV)
 1. **Infrastructure inventory:** How the recorded US charging-station network has changed over time and how stations are distributed geographically and operationally.
 2. **Charging-network operations:** How a Los Angeles charging network performs across sites and how observed charging activity varies by time, weather conditions, and spatial proximity.
 
-The project combines data exploration, data-quality assessment, PostgreSQL database engineering, and reusable SQL analytical views. The resulting database is intended to support the next stages of statistical analysis, BI modelling, dashboard development, and evidence-based recommendations.
+The project combines data exploration, data-quality assessment, PostgreSQL database engineering, reusable SQL analytical views, statistical analysis, BI modelling, dashboard development, and evidence-based business recommendations.
 
 ## 2. Project objectives
 
@@ -237,6 +237,9 @@ docs/
 ├── data_dictionary.md
 ├── data_source_assessment.md
 ├── eda_findings.md
+├── business_insights.md
+├── executive_summary.md
+├── recommendations.md
 ├── project_progress.md
 ├── project_summary.md
 ├── sql_analysis_findings.md
@@ -277,8 +280,8 @@ The analytical/model PBIX is retained separately from the dashboard PBIX to pres
 | 5 | Statistical and business analysis | Complete; clean-kernel rerun of notebook 07 remains unconfirmed |
 | 6 | Power BI data modelling and DAX | Complete |
 | 7 | Power BI dashboard development | Dashboard construction and report-level validation complete |
-| 8 | Business insights and recommendations | Next |
-| 9 | QA and reproducibility | Pending |
+| 8 | Business insights and recommendations | Complete |
+| 9 | QA and reproducibility | Next |
 | 10 | Documentation and portfolio publication | Pending |
 
 ### Phase 6 — Power BI Data Modelling and DAX
@@ -369,15 +372,34 @@ The clean-kernel rerun of notebook 07 remains unconfirmed and should be addresse
 
 ### Phase 8 — Business Insights and Recommendations
 
-Translate validated analytical findings into operationally relevant insights and recommendations.
+**Status: Complete.** The analytical work and deliverables have been finalized.
 
-The next phase will:
-- Identify the most important findings across AFDC and CHARGED.
-- Explain their analytical and operational implications.
-- Distinguish observed evidence from interpretation.
-- Develop practical recommendations supported by the available data.
-- Identify additional data required to support stronger decisions.
-- Avoid causal claims or unsupported generalizations.
+Completed:
+- Consolidated validated AFDC and CHARGED findings into an audience-focused business insights report for EV charging network operators and infrastructure planners.
+- Interpreted national infrastructure growth, geographic concentration, and EVSE composition.
+- Evaluated CHARGED site-level energy concentration and persistent zero-activity sites.
+- Translated temporal patterns into operational monitoring considerations.
+- Evaluated spatial evidence while distinguishing statistical association from accessibility or service adequacy.
+- Developed six prioritized operational and infrastructure-planning recommendations.
+- Established an implementation sequence and additional-data roadmap.
+- Prepared an executive narrative and a reviewed 12-slide presentation.
+
+Deliverables:
+- `docs/business_insights.md`
+- `docs/recommendations.md`
+- `docs/executive_summary.md`
+- `presentation/EV_Charging_Network_Intelligence.pptx`
+
+Interpretation safeguards:
+- AFDC and CHARGED remain separate analytical populations.
+- CHARGED locations are DBSCAN-generated virtual sites.
+- Hourly observations represent site-hour aggregates, not individual charging sessions.
+- Energy per registered charger is not a utilization measure.
+- Weather relationships are observational and do not establish causality.
+- Spatial association does not establish accessibility or underserved status.
+- Recommendation priorities are qualitative, not quantified impact scores.
+
+Repository integration and Git closure are being completed before Phase 9 begins.
 
 ### Phase 9 — QA and Reproducibility
 
@@ -407,7 +429,9 @@ The work includes:
 - Statistical, temporal, weather, and spatial analysis.
 - A validated Power BI semantic model with dimensions, relationships, and DAX measures.
 - A four-page interactive Power BI dashboard.
+- A consolidated business insights report and six evidence-based recommendations.
+- An executive summary and a 12-slide presentation for EV charging network operators and infrastructure planners.
 
-The project has progressed from raw data acquisition and database engineering to analytical reporting.
+Phase 8 translated the analytical findings into operational and infrastructure-planning implications, an implementation sequence, and an additional-data roadmap. The presentation communicates the principal findings, recommendations, and analytical limitations.
 
-The next stage focuses on translating validated results into evidence-based business insights and recommendations, followed by broader reproducibility QA and final portfolio publication.
+The next stage is Phase 9 — QA and Reproducibility, followed by Phase 10 — Documentation and Portfolio Publication.
