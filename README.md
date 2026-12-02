@@ -97,16 +97,41 @@ See the [full recommendations](docs/recommendations.md) for implementation seque
 
 ## Power BI Dashboard
 
-The project includes a four-page Power BI report built on the validated analytical model:
+The project includes a four-page Power BI report built on the validated analytical model. The screenshots below provide a preview of the report; the interactive PBIX file is available for download and exploration in Power BI Desktop.
 
-1. **AFDC – National Trends:** annual inventory growth and EVSE composition.
-2. **AFDC – State Distribution:** state-level inventory distribution and rankings.
-3. **CHARGED – Network Performance:** site-level energy, duration, activity status, and comparisons.
-4. **CHARGED Temporal & Weather Analysis:** hourly, weekday, monthly, and weather-associated patterns.
+### 1. AFDC — National Trends
+
+Annual inventory growth and EVSE composition.
+
+![AFDC National Trends dashboard](docs/images/01-afdc-national-trends.png)
+
+### 2. AFDC — State Distribution
+
+State-level inventory distribution and rankings.
+
+![AFDC State Distribution dashboard](docs/images/02-afdc-state-distribution.png)
+
+### 3. CHARGED — Network Performance
+
+Site-level energy, duration, activity status, and comparisons.
+
+![CHARGED Network Performance dashboard](docs/images/03-charged-network-performance.png)
+
+### 4. CHARGED — Temporal & Weather Analysis
+
+Hourly, weekday, monthly, and weather-associated patterns.
+
+![CHARGED Temporal and Weather Analysis dashboard](docs/images/04-charged-temporal-weather.png)
 
 **[Power BI dashboard file](powerbi/AFDC_CHARGED_Dashboard.pbix)** · **[Dashboard design specification](docs/power_bi/dashboard_design_specification.md)**
 
 The PBIX file can be opened with Power BI Desktop. An online public report link is not currently available; the report has not been published to Power BI Service.
+
+## Project Presentation
+
+Explore the project presentation for a concise walkthrough of the analytical approach, key findings, statistical results, and business recommendations.
+
+**[View the project presentation on Google Slides](https://docs.google.com/presentation/d/17AvQpCm3ovIzor6lWENq4whmqmo4Kfaw/edit?usp=sharing)**
 
 ## Data Science & Technical Highlights
 
@@ -199,6 +224,11 @@ https://doi.org/10.1038/s41597-025-05584-7
 ```text
 ev-charging-infrastructure-operational-intelligence/
 ├── docs/
+│   ├── images/
+│   │   ├── 01-afdc-national-trends.png
+│   │   ├── 02-afdc-state-distribution.png
+│   │   ├── 03-charged-network-performance.png
+│   │   └── 04-charged-temporal-weather.png
 │   ├── business_insights.md
 │   ├── executive_summary.md
 │   ├── recommendations.md
