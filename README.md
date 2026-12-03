@@ -127,6 +127,12 @@ Hourly, weekday, monthly, and weather-associated patterns.
 
 The PBIX file can be opened with Power BI Desktop. An online public report link is not currently available; the report has not been published to Power BI Service.
 
+## Dashboard Walkthrough
+
+Watch the video walkthrough to explore the four interactive Power BI dashboard pages, key findings, and analytical insights.
+
+[**Watch the Dashboard Walkthrough**](https://drive.google.com/file/d/1MXjSct4cUWj0bKzEju6mjhWvY4DpAYwD/view?usp=sharing)
+
 ## Project Presentation
 
 Explore the project presentation for a concise walkthrough of the analytical approach, key findings, statistical results, and business recommendations.
